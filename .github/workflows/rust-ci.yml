@@ -81,6 +81,16 @@ jobs:
       - name: cargo fmt
         run: cargo fmt --all -- --check
 
+      - name: Check dynamic loading without bundled ONNX Runtime
+        run: |
+          args=(--locked -p trustmark --no-default-features --features load-dynamic)
+          features=$(cargo tree "${args[@]}" -i ort --depth 0 --format '{f}')
+          echo "ort features: $features"
+          [[ ",$features," == *,load-dynamic,* ]]
+          [[ ",$features," != *,download-binaries,* ]]
+          [[ ",$features," != *,copy-dylibs,* ]]
+          cargo check "${args[@]}"
+
       - name: cargo clippy
         run: cargo clippy --workspace --all-targets --all-features
 
