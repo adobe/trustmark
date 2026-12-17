@@ -27,6 +27,19 @@ In particular, the ONNX runtime requires either:
 * glibc ≥ 2.35 & libstdc++ >= 12 (Ubuntu ≥ 22.04, Debian ≥ 12 ‘Bookworm’)
 * macOS ≥ 10.15
 
+### Use an existing ONNX Runtime installation
+
+By default, `ort` enables build-time downloads of ONNX Runtime. To load your
+own shared library at runtime, disable the default features and enable `load-dynamic`.
+
+```sh
+cargo add trustmark --no-default-features --features load-dynamic
+```
+
+Set `ORT_DYLIB_PATH` to the full path of the ONNX Runtime shared library
+before starting your application. If another dependency enables
+`ort/download-binaries`, Cargo will still enable downloads for the build.
+
 ## Quick start
 
 ### Download models

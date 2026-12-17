@@ -30,11 +30,15 @@ harness = false
 name = "remove"
 harness = false
 
+[features]
+default = ["ort/default"]
+load-dynamic = ["ort/load-dynamic"]
+
 [dependencies]
 image = "0.25.6"
 fast_image_resize = { version = "5.1.4", features = ["image", "rayon"] }
 ndarray = "0.16"
-ort = "=2.0.0-rc.10"
+ort = { version = "=2.0.0-rc.10", default-features = false, features = ["std", "ndarray", "tracing"] }
 ort-sys = { version = "=2.0.0-rc.10", default-features = false }
 thiserror = "1"
 
